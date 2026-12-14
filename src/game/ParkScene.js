@@ -37,10 +37,17 @@ import { sfx } from './sound';
 const SPEED = 72; // px per second
 const FEET = 8; // from the ranger's center to the feet
 const WATER_CREATURES = new Set(['mosa', 'sarco', 'spino', 'megalodon']);
-const WARY_CREATURES = new Set(['trex', 'raptor', 'sarco', 'spino', 'megalodon']); // react with "!" instead of a heart
+const HEART_CREATURES = new Set(['ankylo']); // react with a heart; every other creature shows "!"
+// Nudges an emote toward a creature's head: x is forward (in the direction it
+// faces), y is up, in px. Creatures not listed keep the emote centered above.
+const EMOTE_NUDGE = {
+  mosa: { x: 10, y: 4 },
+  megalodon: { x: 10, y: 4 },
+  sarco: { x: 8, y: 4 },
+};
 const SOLID_SET = new Set(SOLID);
 
-// Speech bubble with "!" (sign marker, and the wary creatures' reaction).
+// Speech bubble with "!" (sign marker, and most creatures' reaction).
 const bubble = (ink) =>
   new PixelSprite(11, 13)
     .map(
@@ -316,8 +323,9 @@ export default class ParkScene extends Phaser.Scene {
       const startX = area.x + w / 2 + ((i + 1) / (spec.count + 1)) * (area.w - w);
       const startY = area.y + area.h / 2 + (i % 2 ? 6 : -6) * (spec.count > 1 ? 1 : 0);
       const body = this.add.sprite(0, 0, `dino-${spec.key}-0`);
+      const emoteY = -h / 2 - 9 - (EMOTE_NUDGE[spec.key]?.y ?? 0);
       const emote = this.add
-        .image(0, -h / 2 - 9, WARY_CREATURES.has(spec.key) ? 'emote-alert' : 'emote-heart')
+        .image(0, emoteY, HEART_CREATURES.has(spec.key) ? 'emote-heart' : 'emote-alert')
         .setVisible(false);
       const parts = [body, emote];
       if (!WATER_CREATURES.has(spec.key))
@@ -434,6 +442,7 @@ export default class ParkScene extends Phaser.Scene {
     for (const tween of [...this.tweens.getTweensOf(container), ...this.tweens.getTweensOf(body)])
       tween.pause();
     body.setFlipX(this.player.x < container.x);
+    emote.x = (body.flipX ? -1 : 1) * (EMOTE_NUDGE[spec.key]?.x ?? 0);
     if (art.breach) body.play(`dino-${spec.key}-breach`);
     emote.setVisible(true).setScale(this.reduceMotion ? 1 : 0);
     if (this.reduceMotion) return;

@@ -624,6 +624,20 @@ main:focus {
    anti-aliases the horizon into a light-blue line; updating the SVG from JS
    keeps the crisp pixel edges. */
 
+/* "Interested in" + pills: the label makes clear these are targets, not titles held. */
+.role-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.role-target-label {
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
 .role-pills {
   display: flex;
   flex-wrap: wrap;
