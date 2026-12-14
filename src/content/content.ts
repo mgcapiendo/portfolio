@@ -75,7 +75,6 @@ export const formatList = (items: string[]): string =>
 export const certifications = [
   'AWS Certified Cloud Practitioner',
   'Lean Six Sigma Yellow Belt',
-  'TechXChange Student Dev',
   'Jira Fundamentals Badge',
 ];
 
