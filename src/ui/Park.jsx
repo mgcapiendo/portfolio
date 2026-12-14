@@ -193,8 +193,9 @@ const PANELS = {
     <>
       <Header place={exhibit.name} title="Get in touch" />
       <p className="highlight">
-        Interested in full-time {formatList(profile.roles)} roles. The fastest way to reach me is email.
+        Interested in full-time {formatList(profile.roles)} roles.
       </p>
+      <p className="highlight">The fastest way to reach me is email.</p>
       <div className="exhibit-actions">
         <a className="btn btn-cta btn-sm" href={profile.resume} target="_blank" rel="noreferrer">
           <FileIcon />

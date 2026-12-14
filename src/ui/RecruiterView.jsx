@@ -286,8 +286,9 @@ const Contact = () => (
       <SectionHead id="contact-h" eyebrow="Let's talk" title="Contact" />
       <div className="card contact-card">
         <p className="highlight">
-          Interested in full-time {formatList(profile.roles)} roles. The fastest way to reach me is email.
+          Interested in full-time {formatList(profile.roles)} roles.
         </p>
+        <p className="highlight">The fastest way to reach me is email.</p>
         <div className="email-row">
           <EmailLink className="email-link" label={profile.email} />
           <CopyEmailButton className="btn btn-secondary btn-sm" />
