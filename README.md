@@ -1,5 +1,9 @@
 # mgcapiendo.com
 
+**Live at [mgcapiendo.com](https://www.mgcapiendo.com/)**
+
+![Walking through Choktopia: the ranger fast travels to the T. rex paddock, reads an exhibit, then visits the Mosasaurus Lagoon](docs/choktopia.gif)
+
 Personal portfolio of Manuel "Chok" Capiendo: a fast, recruiter-first page plus
 **Choktopia**, an optional walkable pixel-art dinosaur park where every paddock is
 one chapter of my career.
