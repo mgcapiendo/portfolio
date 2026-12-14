@@ -3,6 +3,7 @@ import {
   certifications,
   education,
   formatDay,
+  formatList,
   formatRange,
   involvement,
   press,
@@ -105,7 +106,7 @@ const PANELS = {
             </dd>
           </div>
           <div>
-            <dt>Graduating</dt>
+            <dt>Graduated</dt>
             <dd>{education.graduation}</dd>
           </div>
           <div>
@@ -192,7 +193,7 @@ const PANELS = {
     <>
       <Header place={exhibit.name} title="Get in touch" />
       <p className="highlight">
-        Open to full-time {profile.roles.join(' and ')} roles. The fastest way to reach me is email.
+        Interested in full-time {formatList(profile.roles)} roles. The fastest way to reach me is email.
       </p>
       <div className="exhibit-actions">
         <a className="btn btn-cta btn-sm" href={profile.resume} target="_blank" rel="noreferrer">

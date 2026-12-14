@@ -83,16 +83,19 @@ const SPECIES = {
       const o = f ? 1 : -1;
       s.capsule(10, 12, 3, 10, 2.5, skin, 1.5); // tail
       s.ellipse(3, 10, 2.8, 2.6, armor); // club
-      s.capsule(13 + o, 14, 13 + o, 18, 2, behind(skin));
-      s.capsule(26 - o, 14, 26 - o, 18, 2, behind(skin));
+      // Legs stay tucked under the dome (where it hides their tops) and clear
+      // of the head. Each near/far pair steps together, 4 px apart so they
+      // never overlap; the front and back pairs alternate.
+      s.capsule(12 + o, 14, 12 + o, 18, 1.6, behind(skin)); // far back
+      s.capsule(22 - o, 14, 22 - o, 18, 1.6, behind(skin)); // far front
       s.ellipse(19, 11, 11, 6, skin); // dome
       for (let x = 11; x <= 27; x += 4) s.ellipse(x, 7, 1.6, 1.1, armor);
       for (let x = 10; x <= 28; x += 3) s.set(x, 13, '#f6e2b0');
       s.ellipse(32, 12, 4, 3, skin); // head
       s.rect(34, 12, 3, 2, skin);
       eye(s, 33, 11);
-      s.capsule(15 - o, 14, 15 - o, 18, 2, skin);
-      s.capsule(28 + o, 14, 28 + o, 18, 2, skin);
+      s.capsule(16 + o, 14, 16 + o, 18, 1.6, skin); // near back
+      s.capsule(26 - o, 14, 26 - o, 18, 1.6, skin); // near front
     },
   },
   parasaur: {

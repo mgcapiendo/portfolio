@@ -2,6 +2,7 @@ import {
   certifications,
   education,
   formatDay,
+  formatList,
   formatRange,
   involvement,
   press,
@@ -61,16 +62,22 @@ const Hero = () => {
   const [first, ...rest] = profile.name.split(' ');
   const last = rest.join(' ');
   const current = roles.find((role) => role.end === null);
+  const featured = current ?? roles[0];
   const companies = [...new Set(roles.map((role) => role.company))];
 
   return (
     <section className="hero band-navy" aria-labelledby="hero-name">
       <div className="wrap hero-inner">
-        <ul className="role-pills" aria-label="Target roles">
-          {profile.roles.map((role) => (
-            <li key={role}>{role}</li>
-          ))}
-        </ul>
+        <div className="role-target">
+          <span className="role-target-label" id="role-target-label">
+            Interested in
+          </span>
+          <ul className="role-pills" aria-labelledby="role-target-label">
+            {profile.roles.map((role) => (
+              <li key={role}>{role}</li>
+            ))}
+          </ul>
+        </div>
         <h1 id="hero-name">
           {first} <span className="nick">“{profile.nickname}”</span> {last}
         </h1>
@@ -90,12 +97,12 @@ const Hero = () => {
         </div>
 
         <dl className="facts">
-          {current && (
+          {featured && (
             <div className="fact fact-wide">
-              <dt>Currently</dt>
+              <dt>{current ? 'Currently' : 'Most recently'}</dt>
               <dd>
-                {current.title}
-                <span className="fact-sub">{current.company}</span>
+                {featured.title}
+                <span className="fact-sub">{featured.company}</span>
               </dd>
             </div>
           )}
@@ -107,7 +114,7 @@ const Hero = () => {
             </dd>
           </div>
           <div className="fact">
-            <dt>Graduating</dt>
+            <dt>Graduated</dt>
             <dd>{education.graduation}</dd>
           </div>
           <div className="fact">
@@ -250,7 +257,7 @@ const Skills = () => (
           <h3 id="education-h">Education</h3>
           <p className="highlight">{education.school}</p>
           <p className="card-org">{education.degree}</p>
-          <p className="card-org">Graduating {education.graduation}</p>
+          <p className="card-org">Graduated {education.graduation}</p>
         </article>
         <article className="card" aria-labelledby="certs-h">
           <h3 id="certs-h">Certifications</h3>
@@ -279,7 +286,7 @@ const Contact = () => (
       <SectionHead id="contact-h" eyebrow="Let's talk" title="Contact" />
       <div className="card contact-card">
         <p className="highlight">
-          Open to full-time {profile.roles.join(' and ')} roles. The fastest way to reach me is email.
+          Interested in full-time {formatList(profile.roles)} roles. The fastest way to reach me is email.
         </p>
         <div className="email-row">
           <EmailLink className="email-link" label={profile.email} />
